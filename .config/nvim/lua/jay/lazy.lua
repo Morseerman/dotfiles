@@ -14,6 +14,7 @@ require("lazy").setup({
     {
         "rose-pine/neovim",
         name = "rose-pine",
+        priority = 1000,
         config = function()
             vim.cmd("colorscheme rose-pine")
         end
@@ -29,8 +30,15 @@ require("lazy").setup({
     {
         "nvim-treesitter/nvim-treesitter",
         lazy = false,
-        branch = "main",
+        branch = "master",
         build = ":TSUpdate",
+        config = function()
+            require("nvim-treesitter.configs").setup({
+                ensure_installed = { "python", "lua", "c", "cpp" },
+                auto_install = true,
+                highlight = { enable = true },
+            })
+        end,
     },
     { 
         'windwp/nvim-autopairs',
@@ -45,6 +53,7 @@ require("lazy").setup({
     },
     {
         'nvim-lualine/lualine.nvim',
-        dependencies = { 'nvim-tree/nvim-web-devicons' }
+        dependencies = { 'nvim-tree/nvim-web-devicons' },
+        opts = { options = { theme = 'dracula' } },
     },
 })

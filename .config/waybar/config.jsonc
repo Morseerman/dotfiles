@@ -6,10 +6,10 @@
 
   "modules-left": ["disk", "cpu", "memory"],
   "modules-center": ["clock", "hyprland/workspaces"],
-  "modules-right": ["network", "pulseaudio", "battery"],
+  "modules-right": ["pulseaudio", "network", "battery"],
 
   "hyprland/workspaces": {
-    "format": "󰹑 {id}",
+    "format": "󰹑  {id}",
     "active-only": true,
     "on-scroll-up": "hyprctl dispatch workspace e+1",
     "on-scroll-down": "hyprctl dispatch workspace e-1"
@@ -47,6 +47,15 @@
     "format-ethernet": "󰈀 {ifname}",
     "format-disconnected": "󰤭 offline",
     "tooltip-format": "{ipaddr}\n↑ {bandwidthUpBits}  ↓ {bandwidthDownBits}"
+  },
+
+  "mpris": {
+    "format": "{player_icon}",
+    "format-paused": "",
+    "player-icons": {
+        "default": "♫"
+    },
+    "on-click": "~/.config/eww/scripts/toggle-media.sh"
   },
 
   "pulseaudio": {

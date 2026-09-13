@@ -26,19 +26,19 @@ background = "#2b2e37"
 foreground = "#FFFF00"
 
 [font]
-size = 20.0
+size = 18.0
 
 [font.bold]
-family = "Iosevka Nerd Font"
-style = "Bold"
+family = "JetBrainsMono Nerd Font Mono"
+style = "ExtraBold"
 
 [font.italic]
-family = "Iosevka Nerd Font"
+family = "JetBrainsMono Nerd Font Mono"
 style = "Italic"
 
 [font.normal]
-family = "Iosevka Nerd Font"
-style = "Regular"
+family = "JetBrainsMono Nerd Font Mono"
+style = "Bold"
 
 [[keyboard.bindings]]
 action = "Paste"
@@ -50,12 +50,24 @@ action = "Copy"
 key = "C"
 mods = "Control|Shift"
 
+[[keyboard.bindings]]
+key = "Up"
+mods = "Shift"
+action = "ScrollLineUp"
+
+[[keyboard.bindings]]
+key = "Down"
+mods = "Shift"
+action = "ScrollLineDown"
+
 [window]
 dynamic_title = true
 opacity = 0.85
 padding.x = 0
 padding.y = 0
 dynamic_padding = true
+decorations = "None"
+
 
 [terminal]
 

@@ -21,10 +21,14 @@ vim.opt.undodir = os.getenv("HOME") .. "/.vim/undodir"
 vim.opt.undofile = true
 vim.opt.mouse = ""
 
-vim.opt.hlsearch = false
+vim.opt.hlsearch = true
 vim.opt.incsearch = true
 
 vim.opt.termguicolors = true
+
+vim.opt.laststatus = 3
+vim.opt.showmode = false
+-- vim.opt.cmdheight = 0
 
 vim.opt.scrolloff = 8
 vim.opt.signcolumn = "yes"
@@ -32,7 +36,7 @@ vim.opt.isfname:append("@-@")
 
 vim.opt.updatetime = 50
 
-vim.opt.colorcolumn = "80"
+vim.opt.clipboard = "unnamedplus"
 
 vim.api.nvim_create_autocmd("VimResized", {
   callback = function()
