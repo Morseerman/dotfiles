@@ -1,84 +1,30 @@
-{
-  "layer": "top",
-  "position": "top",
-  "height": 40,
-  "spacing": 4,
-
-  "modules-left": ["disk", "cpu", "memory"],
-  "modules-center": ["clock", "hyprland/workspaces"],
-  "modules-right": ["pulseaudio", "network", "battery"],
-
-  "hyprland/workspaces": {
-    "format": "󰹑  {id}",
-    "active-only": true,
-    "on-scroll-up": "hyprctl dispatch workspace e+1",
-    "on-scroll-down": "hyprctl dispatch workspace e-1"
+[
+  {
+    // laptop panel: 1920x1080 at 1.5x scale, so a "height: 14" here
+    // already renders as ~21px physically — keep this smaller than
+    // the external monitor's entry to compensate
+    "name": "laptop",
+    "layer": "top",
+    "output": "eDP-1",
+    "height": 1,
+    "spacing": 1,
+    "margin-top": 3,
+    "margin-bottom": 0,
+    "margin-right": 2,
+    "margin-left": 2,
+    "include": ["~/.config/waybar/modules.jsonc"]
   },
-
-  "disk": {
-    "interval": 30,
-    "format": "󰋊 DISK {percentage_used}%",
-    "path": "/",
-    "tooltip-format": "{used} / {total} used"
-  },
-
-  "cpu": {
-    "interval": 3,
-    "format": "󰻠 CPU {usage}%",
-    "tooltip-format": "{avg_frequency} GHz\n{icon0} {icon1} {icon2} {icon3}\n{icon4} {icon5} {icon6} {icon7}",
-    "format-icons": ["▁", "▂", "▃", "▄", "▅", "▆", "▇", "█"]
-  },
-
-  "memory": {
-    "interval": 5,
-    "format": "󰍛 RAM {used:0.1f}G",
-    "tooltip-format": "{used:0.1f}G / {total:0.1f}G — {percentage}% used"
-  },
-
-  "clock": {
-    "interval": 1,
-    "format": "{:%H:%M  ·  %a %d %b}",
-    "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
-  },
-
-  "network": {
-    "interval": 5,
-    "format-wifi": "󰤨 {essid}",
-    "format-ethernet": "󰈀 {ifname}",
-    "format-disconnected": "󰤭 offline",
-    "tooltip-format": "{ipaddr}\n↑ {bandwidthUpBits}  ↓ {bandwidthDownBits}"
-  },
-
-  "mpris": {
-    "format": "{player_icon}",
-    "format-paused": "",
-    "player-icons": {
-        "default": "♫"
-    },
-    "on-click": "~/.config/eww/scripts/toggle-media.sh"
-  },
-
-  "pulseaudio": {
-    "format": "{icon} VOL {volume}%",
-    "format-muted": "󰝟 muted",
-    "format-icons": {
-      "headphone": "󰋋",
-      "headset": "󰋎",
-      "default": ["󰕿", "󰖀", "󰕾"]
-    },
-    "on-click": "pavucontrol",
-    "tooltip-format": "{desc} — {volume}%"
-  },
-
-  "battery": {
-    "interval": 30,
-    "states": {
-      "warning": 30,
-      "critical": 15
-    },
-    "format": "{icon} BAT {capacity}%",
-    "format-charging": "󰂄 BAT {capacity}%",
-    "format-icons": ["󰁺", "󰁼", "󰁾", "󰂀", "󰁹"],
-    "tooltip-format": "{timeTo}\n{power}W"
+  {
+    // external monitor: 2560x1440 at 1x scale
+    "name": "external",
+    "layer": "top",
+    "output": "HDMI-A-1",
+    "height": 20,
+    "spacing": 10,
+    "margin-top": 8,
+    "margin-bottom": 4,
+    "margin-right": 2,
+    "margin-left": 2,
+    "include": ["~/.config/waybar/modules.jsonc"]
   }
-}
+]

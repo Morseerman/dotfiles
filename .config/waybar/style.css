@@ -1,84 +1,205 @@
+/* ===== COLORS ===== */
+@define-color bg #222222;
+@define-color bg-alt #383838;
+
+@define-color fg #ebdbb2;
+@define-color fg-soft #fff4d2;
+
+@define-color border #222222;
+@define-color gray #555555;
+
+@define-color black #000000;
+
+@define-color blue #83a598;
+@define-color blue-dark #458588;
+
+@define-color pink #d3869b;
+@define-color pink-dark #b26286;
+
+@define-color green #8ec07c;
+@define-color green-dark #689d68;
+
+@define-color red #ea6962;
+@define-color red-dark #cc241d;
+@define-color red-critical #b22222;
+
+@define-color orange #e78a4e;
+
+
+/* ===== GLOBAL ===== */
 * {
-  border: none;
-  border-radius: 0;
-  font-family: "JetBrainsMono Nerd Font", "Noto Sans", monospace;
-  font-size: 14px;
-  font-weight: 700;
+  padding: 1;
   min-height: 0;
+  margin: 0;
+  text-shadow: none;
+  transition: none;
+  box-shadow: none;
+  border-radius: 0;
 }
 
 window#waybar {
-  background-color: rgba(18, 18, 30, 0.92);
-  color: #cdd6f4;
+  background: transparent;
+  font-family: "IosevkaTerm Nerd Font Propo";
+  font-size: 14pt;
+  font-weight: 900;
+  color: @fg;
+}
+
+window#waybar.laptop {
+  font-size: 12pt;
 }
 
 .modules-left,
 .modules-center,
 .modules-right {
-  padding: 0 8px;
+  padding: 0 3pt 2pt 3pt;
+  background: transparent;
 }
 
+/* ===== COMMON MODULE STYLE ===== */
+#window,
 #disk,
 #cpu,
-#memory,
-#clock,
-#network,
+#custom-cpu_temp,
+#custom-cpu_temp.critical,
+#backlight,
+#custom-memory,
 #pulseaudio,
-#workspaces,
-#battery {
-  padding: 4px 14px;
-  margin: 4px 2px;
-  border-radius: 8px;
-  background-color: rgba(255, 255, 255, 0.05);
-  transition: background 0.2s;
+#pulseaudio.muted,
+#battery,
+#battery.critical,
+#battery.warning,
+#network,
+#clock,
+#mpris {
+  color: @fg-soft;
+  border: 2pt solid @border;
+  background-color: @bg-alt;
+  padding: 1pt 6pt 1pt 0;
 }
 
+/* ===== laptop: shrink module chrome so the bar doesn't force a tall minimum height ===== */
+window#waybar.laptop #disk,
+window#waybar.laptop #cpu,
+window#waybar.laptop #custom-cpu_temp,
+window#waybar.laptop #backlight,
+window#waybar.laptop #custom-memory,
+window#waybar.laptop #pulseaudio,
+window#waybar.laptop #battery,
+window#waybar.laptop #network,
+window#waybar.laptop #clock,
+window#waybar.laptop #mpris,
+window#waybar.laptop #workspaces button {
+  border-width: 1pt;
+  padding: 0pt 4pt 0pt 0;
+}
+
+/* ===== launcher ===== */
+#custom-launcher {
+  color: @black;
+  border: 2pt solid @blue-dark;
+  background: @blue;
+  padding: 0pt 6pt;
+}
+
+/* ===== WORKSPACES ===== */
 #workspaces button {
-  padding: 4px 14px;
-  color: #79A0AF;
-  background: transparent;
-  border-radius: 6px;
-  transition: background 0.2s;
+  color: @fg-soft;
+  background-color: @bg-alt;
+  border: 2pt solid @border;
+  min-width: 15pt;
+  margin-right: 3pt;
+  padding: 0pt 3.75pt 0pt 0;
 }
 
-#workspaces button.active {
-  /* color: #2929FF; */
-  color: #42FF29;
+#workspaces button:last-child {
+  margin-right: 0;
+}
+
+#workspaces button:hover {
+  color: @bg;
+  background: @pink;
+  border-color: @pink-dark;
 }
 
 #workspaces button.urgent {
-  color: #F09595;
+  color: @bg;
+  border-color: @red-dark;
+  background: @red;
 }
 
-
-#disk     { color: #4A966B; }
-#cpu      { color: #C266BF; }
-#memory   { color: #FFFF29; }
-
-#clock {
-  color: #ffffff;
-  font-size: 14px;
-  font-weight: 500;
-  background: transparent;
-  letter-spacing: 0.5px;
+/* ===== SPECIAL STATES ===== */
+#custom-cpu_temp.critical {
+  background-color: @red-dark;
+  border: 2pt solid @fg;
 }
 
-#network   { color: #85B7EB; }
-#pulseaudio { color: #FF2962; }
-#battery   { color: #FF9429; }
-
-#battery.charging { color: #5DCAA5; }
-#battery.warning  { color: #EF9F27; }
-#battery.critical { color: #F09595; }
-
-#pulseaudio.muted { color: #888780; }
-
-#disk:hover,
-#cpu:hover,
-#memory:hover,
-#network:hover,
-#pulseaudio:hover,
-#workspaces:hover,
-#battery:hover {
-  background-color: rgba(255, 255, 255, 0.10);
+#custom-cpu_temp.unknown {
+  color: @gray;
 }
+
+#pulseaudio.muted {
+  border: 2pt solid @red;
+}
+
+#battery.critical {
+  border: 2pt solid @red-critical;
+}
+
+#battery.warning {
+  border: 2pt solid @orange;
+}
+
+/* ===== TRAY ===== */
+#tray {
+  color: @fg-soft;
+  border: 2pt solid @border;
+  background-color: @bg-alt;
+  padding: 0 6pt;
+}
+
+/* ===== MODE ===== */
+#submap {
+  color: @black;
+  border: 2pt solid @blue-dark;
+  background: @blue;
+  padding: 0pt 6pt;
+}
+
+/* ===== ORIGINAL PER-MODULE TEXT COLORS ===== */
+#disk          { color: #ea6962; }
+#cpu           { color: #e78a4e; }
+#custom-memory { color: #f6c657; }
+#clock         { color: #689d68; }
+#network       { color: #83a598; }
+#pulseaudio    { color: #a682c0; }
+#pulseaudio.muted { color: #555555; }
+#battery          { color: #c0828c; }
+#battery.charging { color: #c0828c; }
+#battery.warning  { color: #e78a4e; }
+#battery.critical { color: #b22222; }
+#mpris            { color: #b8bb26; }
+
+#workspaces button.active {
+  color: #458588;
+  border-color: #458588;
+}
+
+#workspaces button.urgent {
+  color: #b22222;
+}
+
+/* ===== BORDER MATCHES ICON COLOR ===== */
+#workspaces button { color: #ffffff; border-color: #458588; }
+#disk          { border-color: #ea6962; }
+#cpu           { border-color: #e78a4e; }
+#custom-memory { border-color: #f6c657; }
+#clock         { border-color: #689d68; }
+#network       { border-color: #83a598; }
+#pulseaudio    { border-color: #a682c0; }
+#pulseaudio.muted { border-color: #555555; }
+#battery          { border-color: #c0828c; }
+#battery.charging { border-color: #c0828c; }
+#battery.warning  { border-color: #e78a4e; }
+#battery.critical { border-color: #b22222; }
+#mpris            { border-color: #b8bb26; }

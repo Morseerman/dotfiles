@@ -53,7 +53,8 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'")
     hl.exec_cmd("systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
     hl.exec_cmd("gnome-keyring-daemon --start --components=secrets")
-    hl.exec_cmd("waybar & hyprpaper & mako & hypridle & hyprlock & hyprsunset & batsignal -w 20 -c 10 -d 5")
+    hl.exec_cmd("wayscriber --daemon")
+    hl.exec_cmd("waybar & hyprpaper & mako & hypridle & hyprlock & hyprsunset & batsignal -w 20 -c 10 -d 5 & playerctld")
 end)
 
 ---------------------
@@ -85,12 +86,12 @@ hl.config({
 -----------------------
 hl.config({
     general = {
-        gaps_in = 0,
+        gaps_in = 4,
         gaps_out = 0,
-        border_size = 2,
+        border_size = 3,
         col = {
-            active_border = "rgba(e827f5ee)",
-            inactive_border = "rgba(595959aa)",
+            active_border = "rgba(d8a657ee)",
+            inactive_border = "rgba(a89984aa)",
         },
         layout = "dwindle",
     },
@@ -136,15 +137,23 @@ hl.bind(mainMod .. " + F5", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SIN
 hl.bind(mainMod .. " + F6", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"))
 hl.bind(mainMod .. " + F7", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"))
 
+-- Media playback (SUPER + F8/F9/F10)
+hl.bind(mainMod .. " + F8", hl.dsp.exec_cmd("playerctl play-pause"))
+hl.bind(mainMod .. " + F9", hl.dsp.exec_cmd("playerctl previous"))
+hl.bind(mainMod .. " + F10", hl.dsp.exec_cmd("playerctl next"))
+
 hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd("alacritty"))
 hl.bind(mainMod .. " + C", hl.dsp.exec_cmd("code"))
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 hl.bind(mainMod .. " + G", hl.dsp.exec_cmd("firefox"))
-hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd("wofi --show drun"))
+hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd("rofi -show drun -disable-history -show-icons"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("thunar"))
 hl.bind(mainMod .. " + S", hl.dsp.exec_cmd('grim -g "$(slurp)"'))
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit")) -- dwindle only
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("makoctl dismiss --all"))
+hl.bind(mainMod .. " + Z", hl.dsp.exec_cmd("killall -SIGUSR1 waybar"))
+hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("wayscriber --daemon-toggle"))
+hl.bind(mainMod .. " + SHIFT + D", hl.dsp.exec_cmd("wayscriber --daemon-toggle --freeze"))
 
 -- NOTE: fullscreen + splitratio dispatchers weren't in the official example config
 -- I pulled — double check these two against the current wiki keybind reference.

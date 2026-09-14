@@ -2,28 +2,28 @@
 program = "/bin/zsh"
 
 [colors.bright]
-black = "#88807C"
-blue = "#48B9C7"
-cyan = "#34E2E2"
-green = "#73C48F"
-magenta = "#AD7FA8"
-red = "#F15D22"
-white = "#EEEEEC"
-yellow = "#FFCE51"
+black = "#555555"
+blue = "#83a598"
+cyan = "#458588"
+green = "#8ec07c"
+magenta = "#d3869b"
+red = "#ea6962"
+white = "#fff4d2"
+yellow = "#f6c657"
 
 [colors.normal]
-black = "#202020"
-blue = "#61afef"
-cyan = "#56b6c2"
-green = "#98c379"
-magenta = "#c678dd"
-red = "#CC0000"
-white = "#D3D7CF"
-yellow = "#d19a66"
+black = "#282828"
+blue = "#83a598"
+cyan = "#458588"
+green = "#8ec07c"
+magenta = "#d3869b"
+red = "#ea6962"
+white = "#ebdbb2"
+yellow = "#d8a657"
 
 [colors.primary]
-background = "#2b2e37"
-foreground = "#FFFF00"
+background = "#1d2021"
+foreground = "#ebdba0"
 
 [font]
 size = 18.0
